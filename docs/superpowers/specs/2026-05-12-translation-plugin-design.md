@@ -32,51 +32,54 @@
 
 ## 2. 系统架构
 
-### 2.1 架构图
+### 2.1 系统架构图
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                          Chrome Extension                            │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────────────────┐   │
-│  │ Content Script│  │ Popup / Options│  │ Side Panel (Detailed)   │   │
-│  │ (划词监听、   │  │ (快速设置、    │  │ (词根、同源词、例句、     │   │
-│  │  悬浮窗注入)  │  │  API Key 配置) │  │  LLM 深度解析)           │   │
-│  └──────┬───────┘  └──────┬───────┘  └────────────┬─────────────┘   │
-│         │                 │                       │                  │
-│         └─────────────────┴───────────────────────┘                  │
-│                             │                                        │
-│                    ┌────────▼────────┐                              │
-│                    │  Service Worker  │                              │
-│                    │ (background.js)  │                              │
-│                    │ • LLM API 代理   │◄──────────────────────────┐  │
-│                    │ • 词典 API 代理  │                           │  │
-│                    │ • 本地 IndexedDB │                           │  │
-│                    │ • 后端同步通信   │                           │  │
-│                    └────────┬────────┘                           │  │
-│                             │                                    │  │
-└─────────────────────────────┼────────────────────────────────────┼──┘
-                              │                                    │
-                   ┌──────────▼──────────┐                        │
-                   │   Node.js Backend    │                        │
-                   │  ┌────────────────┐  │                        │
-                   │  │ REST API (Fastify)│ │   ┌─────────────────┘  │
-                   │  │ • 注册/登录 (JWT) │  │   │                    │
-                   │  │ • 云同步端点      │  │   │  LLM Providers     │
-                   │  │ • 词典代理(可选)  │  │   │ (OpenAI/Claude/    │
-                   │  └────────────────┘  │   │  DeepSeek/etc)      │
-                   │  ┌────────────────┐  │   │                    │
-                   │  │ SQLite (用户数据) │   │   └─────────────────┘
-                   │  │ • users, words    │  │
-                   │  │   sync_logs       │  │
-                   │  └────────────────┘  │
-                   └─────────────────────┘
-                              │
-         ┌────────────────────┼────────────────────┐
-         │                    │
-┌────────▼─────────┐ ┌────────▼─────────┐
-│ Free Dictionary  │ │  WordsAPI        │
-│ API (释义/音标)   │ │ (词根/词源/同源词)│
-└──────────────────┘ └──────────────────┘
+```mermaid
+graph TB
+    subgraph CE["🧩 Chrome Extension"]
+        direction TB
+        CS["Content Script<br/>划词监听 / Tooltip 注入"]
+        POP["Popup<br/>快速查询 / 最近历史"]
+        OPT["Options Page<br/>Provider 配置 / 导出 / 登录"]
+        SP["Side Panel<br/>释义 / 词源 / LLM / 笔记"]
+    end
+
+    SW["⚙️ Service Worker<br/>background.js<br/>API 代理 / IndexedDB / 同步队列"]
+
+    subgraph BE["🖥️ Node.js Backend"]
+        direction TB
+        API["REST API<br/>Fastify + JWT"]
+        DB[("SQLite<br/>users / words / sync_logs")]
+    end
+
+    subgraph EXT["🌐 外部 API"]
+        direction TB
+        FD["Free Dictionary API<br/>释义 / 音标 / 例句"]
+        WA["WordsAPI<br/>词根 / 词源 / 同源词"]
+        LLM["LLM Providers<br/>OpenAI / Claude / DeepSeek..."]
+    end
+
+    LOCAL[("💾 IndexedDB<br/>本地优先存储")]
+
+    CS -->|1. QUERY_WORD| SW
+    POP -->|GET_CONFIG / SEARCH| SW
+    OPT -->|EXPORT / SET_CONFIG| SW
+    SP -->|GET_WORD / SAVE_WORD| SW
+
+    SW <-->|2a. HTTPS| FD
+    SW <-->|2b. HTTPS + RapidAPI Key| WA
+    SW <-->|2c. HTTPS + Bearer Token| LLM
+
+    SW <-->|3. /sync/* /auth/*| API
+    API <-->|SQL| DB
+
+    SW -.->|读写| LOCAL
+
+    style CE fill:#e1f5fe,stroke:#01579b
+    style BE fill:#fff3e0,stroke:#e65100
+    style EXT fill:#e8f5e9,stroke:#2e7d32
+    style SW fill:#f3e5f5,stroke:#6a1b9a
+    style LOCAL fill:#fffde7,stroke:#f57f17
 ```
 
 ### 2.2 设计决策
