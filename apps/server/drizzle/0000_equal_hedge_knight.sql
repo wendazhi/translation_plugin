@@ -26,12 +26,13 @@ CREATE TABLE `users` (
 );
 --> statement-breakpoint
 CREATE TABLE `words` (
-	`id` text PRIMARY KEY NOT NULL,
+	`id` text NOT NULL,
 	`user_id` text NOT NULL,
 	`payload` text NOT NULL,
 	`local_updated_at` integer NOT NULL,
 	`server_updated_at` integer,
 	`is_deleted` integer DEFAULT false,
+	PRIMARY KEY(`id`, `user_id`),
 	FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON UPDATE no action ON DELETE no action
 );
 --> statement-breakpoint
