@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Translation Plugin - Side Panel</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="tabs">
+        <button data-tab="dictionary" class="active">释义</button>
+        <button data-tab="etymology">词源</button>
+        <button data-tab="llm">LLM</button>
+        <button data-tab="note">笔记</button>
+      </div>
+      <div id="content"></div>
+      <div id="actions">
+        <button id="save">保存</button>
+        <button id="favorite">收藏</button>
+      </div>
+    </div>
+    <script type="module" src="./index.ts"></script>
+  </body>
+</html>
