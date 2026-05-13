@@ -5,3 +5,6 @@ dist/
 .DS_Store
 *.log
 drizzle/
+analysis/
+docs/
+debug_sync.mjs
