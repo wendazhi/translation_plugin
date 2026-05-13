@@ -6,5 +6,6 @@ export async function lookupDictionary(word: string): Promise<WordEntry['diction
 }
 
 export async function lookupEtymology(word: string, apiKey: string): Promise<WordEntry['etymology']> {
+  if (!apiKey) throw new Error('WordsAPI key is required');
   return fetchWordsAPI(word, apiKey);
 }
