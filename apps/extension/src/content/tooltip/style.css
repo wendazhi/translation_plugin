@@ -1,0 +1,55 @@
+.tp-tooltip {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  padding: 12px;
+  min-width: 200px;
+  max-width: 300px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  color: #333;
+  transform: translate(-50%, -100%);
+  margin-top: -8px;
+}
+
+.tp-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tp-word {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.tp-phonetic {
+  color: #666;
+  font-size: 13px;
+}
+
+.tp-meanings {
+  margin: 0 0 10px 0;
+  padding-left: 18px;
+}
+
+.tp-meanings li {
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.tp-expand {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.tp-expand:hover {
+  background: #1565c0;
+}
