@@ -13,11 +13,13 @@ export async function registerUser(email: string, password: string) {
   return { id, email };
 }
 
+const DUMMY_HASH = '$2a$10$0000000000000000000000000000000000000000000000000000000000000000';
+
 export async function loginUser(email: string, password: string) {
   const user = await db.select().from(users).where(eq(users.email, email)).get();
-  if (!user) throw new Error('Invalid credentials');
-  const valid = await bcrypt.compare(password, user.passwordHash);
-  if (!valid) throw new Error('Invalid credentials');
+  const hash = user?.passwordHash || DUMMY_HASH;
+  const valid = await bcrypt.compare(password, hash);
+  if (!user || !valid) throw new Error('Invalid credentials');
   const deviceId = randomUUID();
   await db.insert(userDevices).values({ id: deviceId, userId: user.id, deviceName: 'Chrome Extension' });
   return { userId: user.id, deviceId };
