@@ -19,8 +19,8 @@ export async function pushWords(userId: string, entries: SyncEntry[]) {
         .from(words)
         .where(and(eq(words.id, entry.id), eq(words.userId, userId)))
         .get() as typeof words.$inferSelect | undefined;
-      if (existing && existing.serverUpdatedAt > new Date(entry.localUpdatedAt)) {
-        conflicts.push(existing);
+      if (existing && existing.serverUpdatedAt && existing.serverUpdatedAt.getTime() > entry.localUpdatedAt) {
+        conflicts.push(existing as unknown as SyncEntry);
         continue;
       }
       tx.insert(words)
@@ -31,7 +31,7 @@ export async function pushWords(userId: string, entries: SyncEntry[]) {
           localUpdatedAt: new Date(entry.localUpdatedAt),
           serverUpdatedAt: new Date(),
           isDeleted: entry.isDeleted,
-        })
+        } as typeof words.$inferInsert)
         .onConflictDoUpdate({
           target: [words.id, words.userId],
           set: {
@@ -58,7 +58,7 @@ export async function pullWords(userId: string, lastSyncAt: number) {
     try {
       return {
         ...JSON.parse(r.payload),
-        serverUpdatedAt: r.serverUpdatedAt.getTime(),
+        serverUpdatedAt: r.serverUpdatedAt?.getTime(),
       };
     } catch {
       return { id: r.id, corrupted: true };
