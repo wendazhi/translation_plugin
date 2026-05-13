@@ -12,19 +12,47 @@ async function load() {
 
 function renderProviders() {
   const container = document.getElementById('providers')!;
-  container.innerHTML = (config?.llmProviders || []).map((p, i) => `
-    <div class="provider-card" data-index="${i}">
-      <input class="p-name" value="${p.name}" placeholder="名称" />
-      <input class="p-url" value="${p.baseURL}" placeholder="Base URL" />
-      <input class="p-key" value="${p.apiKey}" placeholder="API Key" type="password" />
-      <input class="p-model" value="${p.model}" placeholder="Model" />
-      <button class="p-test">测试</button>
-      <button class="p-remove">删除</button>
-    </div>
-  `).join('');
+  container.innerHTML = '';
+  (config?.llmProviders || []).forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'provider-card';
+    card.dataset.index = String(i);
+
+    const nameInput = document.createElement('input');
+    nameInput.className = 'p-name';
+    nameInput.value = p.name;
+    nameInput.placeholder = '名称';
+
+    const urlInput = document.createElement('input');
+    urlInput.className = 'p-url';
+    urlInput.value = p.baseURL;
+    urlInput.placeholder = 'Base URL';
+
+    const keyInput = document.createElement('input');
+    keyInput.className = 'p-key';
+    keyInput.value = p.apiKey;
+    keyInput.placeholder = 'API Key';
+    keyInput.type = 'password';
+
+    const modelInput = document.createElement('input');
+    modelInput.className = 'p-model';
+    modelInput.value = p.model;
+    modelInput.placeholder = 'Model';
+
+    const testBtn = document.createElement('button');
+    testBtn.className = 'p-test';
+    testBtn.textContent = '测试';
+
+    const removeBtn = document.createElement('button');
+    removeBtn.className = 'p-remove';
+    removeBtn.textContent = '删除';
+
+    card.append(nameInput, urlInput, keyInput, modelInput, testBtn, removeBtn);
+    container.appendChild(card);
+  });
 }
 
-document.getElementById('add-provider')?.addEventListener('click', () => {
+document.getElementById('add-provider')?.addEventListener('click', async () => {
   config = config || {
     theme: 'auto',
     defaultTargetLang: 'zh',
@@ -44,6 +72,7 @@ document.getElementById('add-provider')?.addEventListener('click', () => {
     model: '',
     isDefault: config.llmProviders.length === 0,
   });
+  await chrome.runtime.sendMessage({ type: 'SET_CONFIG', config: { llmProviders: config.llmProviders } });
   renderProviders();
 });
 
@@ -64,11 +93,34 @@ document.getElementById('export-csv')?.addEventListener('click', async () => {
   download(blob, 'words.csv');
 });
 
+document.getElementById('export-anki')?.addEventListener('click', async () => {
+  const blob = await chrome.runtime.sendMessage({ type: 'EXPORT', format: 'anki' });
+  download(blob, 'words.apkg');
+});
+
 function download(data: { content: string; mime: string }, filename: string) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([data.content], { type: data.mime }));
   a.download = filename;
   a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 0);
 }
+
+document.getElementById('providers')?.addEventListener('click', async (e) => {
+  const target = e.target as HTMLElement;
+  const card = target.closest('.provider-card') as HTMLElement | null;
+  if (!card) return;
+  const index = Number(card.dataset.index);
+  if (Number.isNaN(index)) return;
+
+  if (target.classList.contains('p-test')) {
+    console.log('test provider', index);
+  } else if (target.classList.contains('p-remove')) {
+    if (!config) return;
+    config.llmProviders.splice(index, 1);
+    await chrome.runtime.sendMessage({ type: 'SET_CONFIG', config: { llmProviders: config.llmProviders } });
+    renderProviders();
+  }
+});
 
 load();
