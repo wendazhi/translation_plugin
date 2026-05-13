@@ -8,6 +8,15 @@ export function exportToJSON(entries: WordEntry[]): { content: string; mime: str
   };
 }
 
+function escapeCSVCell(value: string): string {
+  let str = String(value).replace(/"/g, '""');
+  if (/^[\t\r=+@-]/.test(str)) {
+    str = "'" + str;
+  }
+  str = str.replace(/\r?\n/g, ' ');
+  return `"${str}"`;
+}
+
 export function exportToCSV(entries: WordEntry[]): { content: string; mime: string } {
   const data = entries.filter((e) => !e.isDeleted);
   const headers = ['word', 'phonetic', 'meanings', 'root', 'originLanguage', 'translatedText', 'tags', 'proficiency', 'isFavorite', 'userNote'];
@@ -23,7 +32,7 @@ export function exportToCSV(entries: WordEntry[]): { content: string; mime: stri
     String(e.isFavorite),
     e.userNote || '',
   ]);
-  const csv = [headers.join(','), ...rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(','))].join('\n');
+  const csv = [headers.join(','), ...rows.map((r) => r.map((c) => escapeCSVCell(c)).join(','))].join('\n');
   return {
     content: '﻿' + csv,
     mime: 'text/csv; charset=utf-8',
