@@ -11,6 +11,7 @@
     "pack": "web-ext build --source-dir dist"
   },
   "dependencies": {
+    "@translation-plugin/anki-export": "workspace:*",
     "@translation-plugin/dictionary-client": "workspace:*",
     "@translation-plugin/llm-client": "workspace:*",
     "@translation-plugin/shared-types": "workspace:*"

@@ -94,8 +94,14 @@ document.getElementById('export-csv')?.addEventListener('click', async () => {
 });
 
 document.getElementById('export-anki')?.addEventListener('click', async () => {
-  const blob = await chrome.runtime.sendMessage({ type: 'EXPORT', format: 'anki' });
-  download(blob, 'words.apkg');
+  const data = await chrome.runtime.sendMessage({ type: 'EXPORT', format: 'anki' });
+  const bytes = new Uint8Array(data.content);
+  const blob = new Blob([bytes], { type: data.mime });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'words.apkg';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 0);
 });
 
 function download(data: { content: string; mime: string }, filename: string) {

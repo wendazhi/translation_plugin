@@ -68,6 +68,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       const filtered = filterEntries(all, filter);
       if (format === 'json') return exportToJSON(filtered);
       if (format === 'csv') return exportToCSV(filtered);
+      if (format === 'anki') {
+        const { exportToAnki } = await import('@translation-plugin/anki-export');
+        const blob = await exportToAnki(filtered);
+        const arrayBuffer = await blob.arrayBuffer();
+        return { content: Array.from(new Uint8Array(arrayBuffer)), mime: 'application/zip', format: 'anki' };
+      }
       return { error: 'Unsupported format' };
     }
 

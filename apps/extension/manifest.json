@@ -8,9 +8,8 @@
     "sidePanel"
   ],
   "host_permissions": [
-    "https://api.dictionaryapi.dev/*",
-    "https://wordsapiv1.p.rapidapi.com/*",
-    "https://*/"
+    "https://api.dictionaryapi.dev/*"
+    // TODO: LLM providers require runtime permission requests (not hardcoded).
   ],
   "background": {
     "service_worker": "src/background/index.ts",

@@ -6,8 +6,19 @@ import { syncRoutes } from './routes/sync.js';
 
 const app = Fastify({ logger: true });
 
-await app.register(cors, { origin: '*' });
-await app.register(jwt, { secret: process.env.JWT_SECRET || 'dev-secret-change-me' });
+const allowedOrigin = process.env.CORS_ORIGIN;
+if (!allowedOrigin) {
+  console.error('CORS_ORIGIN environment variable is required');
+  process.exit(1);
+}
+await app.register(cors, { origin: allowedOrigin });
+
+const jwtSecret = process.env.JWT_SECRET;
+if (!jwtSecret) {
+  console.error('JWT_SECRET environment variable is required');
+  process.exit(1);
+}
+await app.register(jwt, { secret: jwtSecret });
 
 await app.register(authRoutes, { prefix: '/auth' });
 await app.register(syncRoutes, { prefix: '/sync' });
