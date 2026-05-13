@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite build --watch --mode development",
-    "build": "vite build",
+    "build": "vite build && cp manifest.json dist/manifest.json",
     "test": "vitest run",
     "lint": "tsc --noEmit",
     "pack": "web-ext build --source-dir dist"
