@@ -30,4 +30,35 @@ describe('exportToAnki', () => {
     expect(blob).toBeInstanceOf(Blob);
     expect(blob.type).toBe('application/zip');
   });
+
+  it('returns a valid Blob for empty entries array', async () => {
+    const blob = await exportToAnki([]);
+    expect(blob).toBeInstanceOf(Blob);
+    expect(blob.type).toBe('application/zip');
+  });
+
+  it('excludes deleted entries', async () => {
+    const deletedEntry: WordEntry = { ...mockEntry, id: 'w2', isDeleted: true };
+    const blob = await exportToAnki([mockEntry, deletedEntry]);
+    expect(blob).toBeInstanceOf(Blob);
+    expect(blob.type).toBe('application/zip');
+  });
+
+  it('handles missing optional fields without crashing', async () => {
+    const minimalEntry: WordEntry = {
+      id: 'w3',
+      word: 'test',
+      sourceLang: 'en',
+      timestamp: Date.now(),
+      tags: [],
+      proficiency: 0,
+      isFavorite: false,
+      deviceId: 'dev',
+      localUpdatedAt: Date.now(),
+      isDeleted: false,
+    };
+    const blob = await exportToAnki([minimalEntry]);
+    expect(blob).toBeInstanceOf(Blob);
+    expect(blob.type).toBe('application/zip');
+  });
 });

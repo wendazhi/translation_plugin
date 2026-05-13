@@ -1,12 +1,21 @@
 import JSZip from 'jszip';
 import type { WordEntry } from '@translation-plugin/shared-types';
 
+function escapeHTML(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 function escapeField(str: string): string {
   return str.replace(/\n/g, '<br>').replace(/"/g, '""');
 }
 
 export async function exportToAnki(entries: WordEntry[]): Promise<Blob> {
   const zip = new JSZip();
+  // TODO: add media support when audio/images are integrated
   const media: string[] = [];
 
   const now = new Date();
@@ -32,12 +41,18 @@ export async function exportToAnki(entries: WordEntry[]): Promise<Blob> {
 
   const notes = entries.filter((e) => !e.isDeleted).map((e) => {
     const front = `${e.word}\n${e.dictionary?.phonetic || ''}`;
-    const backParts = [
-      e.dictionary?.meanings.map((m) => `<b>${m.partOfSpeech}</b>: ${m.definitions[0]?.definition}`).join('<br>'),
-      e.etymology ? `<b>词根</b>: ${e.etymology.root} (${e.etymology.rootMeaning})` : '',
-      e.llmAnalysis ? `<b>翻译</b>: ${e.llmAnalysis.translatedText}` : '',
-      e.userNote ? `<b>笔记</b>: ${e.userNote}` : '',
-    ].filter(Boolean);
+    const meaningsStr = e.dictionary?.meanings
+      ?.filter((m) => m.definitions && m.definitions.length > 0)
+      ?.map((m) => `<b>${escapeHTML(m.partOfSpeech)}</b>: ${escapeHTML(m.definitions[0].definition)}`)
+      ?.join('<br>') || '';
+    const etymologyStr = e.etymology
+      ? `<b>词根</b>: ${escapeHTML(e.etymology.root)} (${escapeHTML(e.etymology.rootMeaning)})`
+      : '';
+    const llmStr = e.llmAnalysis?.translatedText
+      ? `<b>翻译</b>: ${escapeHTML(e.llmAnalysis.translatedText)}`
+      : '';
+    const noteStr = e.userNote ? `<b>笔记</b>: ${escapeHTML(e.userNote)}` : '';
+    const backParts = [meaningsStr, etymologyStr, llmStr, noteStr].filter(Boolean);
     const back = backParts.join('<br><br>');
     return {
       guid: e.id,
