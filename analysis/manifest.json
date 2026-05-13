@@ -1,0 +1,10 @@
+{
+  "title": "Translation Plugin Architecture",
+  "chapters": [
+    {
+      "id": "overview",
+      "title": "Project Overview",
+      "file": "chapters/01-translation-plugin-overview.md"
+    }
+  ]
+}

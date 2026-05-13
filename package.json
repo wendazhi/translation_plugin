@@ -1,0 +1,17 @@
+{
+  "name": "translation-plugin",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev:ext": "pnpm --filter extension dev",
+    "dev:server": "pnpm --filter server dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "migrate": "pnpm --filter server migrate"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  }
+}

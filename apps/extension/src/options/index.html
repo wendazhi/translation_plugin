@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>设置 - Translation Plugin</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <h1>设置</h1>
+      <section>
+        <h2>触发方式</h2>
+        <label>
+          <input type="radio" name="trigger" value="selection" /> 划词
+        </label>
+        <label>
+          <input type="radio" name="trigger" value="double-click" /> 双击
+        </label>
+      </section>
+      <section>
+        <h2>功能开关</h2>
+        <label>
+          <input type="checkbox" id="llm-enabled" /> 启用 LLM 翻译（单词查询和句子翻译都走 LLM）
+        </label>
+        <br />
+        <label>
+          <input type="checkbox" id="debug-mode" /> 开启 Debug 日志（在 Console 中查看 LLM 请求/响应详情）
+        </label>
+      </section>
+      <section>
+        <h2>单词查询 Prompt</h2>
+        <textarea id="word-prompt" rows="10" style="width: 100%; font-family: monospace; font-size: 12px;"></textarea>
+        <p class="hint">可用变量：{{word}}</p>
+      </section>
+      <section>
+        <h2>句子翻译 Prompt</h2>
+        <textarea id="sentence-prompt" rows="10" style="width: 100%; font-family: monospace; font-size: 12px;"></textarea>
+        <p class="hint">可用变量：{{text}}、{{sourceLang}}、{{targetLang}}</p>
+      </section>
+      <section>
+        <h2>LLM Providers</h2>
+        <div id="providers"></div>
+        <button id="add-provider">添加 Provider</button>
+      </section>
+      <section>
+        <button id="export-json">导出 JSON</button>
+        <button id="export-csv">导出 CSV</button>
+        <button id="export-anki">导出 Anki</button>
+      </section>
+    </div>
+    <script type="module" src="./index.ts"></script>
+  </body>
+</html>
