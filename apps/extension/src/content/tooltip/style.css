@@ -3,41 +3,126 @@
   border: 1px solid #ddd;
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-  padding: 12px;
-  min-width: 200px;
-  max-width: 300px;
+  padding: 14px;
+  min-width: 280px;
+  max-width: 400px;
+  max-height: 70vh;
+  overflow-y: auto;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 14px;
   color: #333;
-  transform: translate(-50%, -100%);
-  margin-top: -8px;
+  line-height: 1.5;
+  position: relative;
+}
+
+.tp-close-btn {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  color: #999;
+  cursor: pointer;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.tp-close-btn:hover {
+  color: #333;
+  background: #f0f0f0;
 }
 
 .tp-header {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 8px;
 }
 
 .tp-word {
   font-weight: 600;
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .tp-phonetic {
   color: #666;
+  font-size: 14px;
+}
+
+.tp-pronunciation {
+  color: #666;
   font-size: 13px;
+  margin-bottom: 8px;
 }
 
 .tp-meanings {
-  margin: 0 0 10px 0;
-  padding-left: 18px;
+  margin-bottom: 10px;
+}
+
+.tp-pos {
+  font-weight: bold;
+  color: #1976d2;
+  margin: 8px 0 4px;
+}
+
+.tp-meanings ul {
+  margin: 0 0 8px 18px;
+  padding: 0;
 }
 
 .tp-meanings li {
+  margin-bottom: 6px;
+}
+
+.tp-def {
+  color: #333;
+}
+
+.tp-example {
+  font-style: italic;
+  color: #555;
+  margin-top: 2px;
+}
+
+.tp-example-trans {
+  color: #666;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.tp-etymology {
+  margin-top: 10px;
+  padding: 8px;
+  background: #f5f5f5;
+  border-radius: 4px;
+}
+
+.tp-collocations {
+  margin-top: 8px;
+}
+
+.tp-memory-tip {
+  margin-top: 8px;
+  padding: 6px 8px;
+  background: #e8f5e9;
+  border-radius: 4px;
+  color: #2e7d32;
+  font-size: 13px;
+}
+
+.tp-section-title {
+  font-weight: 600;
   margin-bottom: 4px;
-  line-height: 1.4;
+}
+
+.tp-no-data {
+  color: #999;
+  text-align: center;
+  padding: 10px 0;
 }
 
 .tp-expand {
@@ -52,4 +137,84 @@
 
 .tp-expand:hover {
   background: #1565c0;
+}
+
+.tp-trigger-icon {
+  transform: translate(-50%, 0);
+}
+
+.tp-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px;
+  color: #666;
+}
+
+.tp-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #e0e0e0;
+  border-top-color: #1976d2;
+  border-radius: 50%;
+  animation: tp-spin 0.8s linear infinite;
+}
+
+@keyframes tp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tp-trigger-icon .tp-expand {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  padding: 0;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.tp-translated {
+  margin-bottom: 12px;
+  line-height: 1.6;
+  color: #222;
+  font-size: 15px;
+  padding: 8px;
+  background: #f5f5f5;
+  border-radius: 4px;
+}
+
+.tp-difficult-words {
+  margin-bottom: 10px;
+}
+
+.tp-difficult-label {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+.tp-difficult-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tp-word-tag {
+  background: #e3f2fd;
+  color: #1565c0;
+  border: 1px solid #bbdefb;
+  border-radius: 12px;
+  padding: 3px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tp-word-tag:hover {
+  background: #bbdefb;
 }

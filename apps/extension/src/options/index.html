@@ -19,6 +19,26 @@
         </label>
       </section>
       <section>
+        <h2>功能开关</h2>
+        <label>
+          <input type="checkbox" id="llm-enabled" /> 启用 LLM 翻译（单词查询和句子翻译都走 LLM）
+        </label>
+        <br />
+        <label>
+          <input type="checkbox" id="debug-mode" /> 开启 Debug 日志（在 Console 中查看 LLM 请求/响应详情）
+        </label>
+      </section>
+      <section>
+        <h2>单词查询 Prompt</h2>
+        <textarea id="word-prompt" rows="10" style="width: 100%; font-family: monospace; font-size: 12px;"></textarea>
+        <p class="hint">可用变量：{{word}}</p>
+      </section>
+      <section>
+        <h2>句子翻译 Prompt</h2>
+        <textarea id="sentence-prompt" rows="10" style="width: 100%; font-family: monospace; font-size: 12px;"></textarea>
+        <p class="hint">可用变量：{{text}}、{{sourceLang}}、{{targetLang}}</p>
+      </section>
+      <section>
         <h2>LLM Providers</h2>
         <div id="providers"></div>
         <button id="add-provider">添加 Provider</button>

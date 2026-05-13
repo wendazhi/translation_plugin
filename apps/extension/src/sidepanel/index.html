@@ -8,17 +8,11 @@
   </head>
   <body>
     <div id="app">
-      <div id="tabs">
-        <button data-tab="dictionary" class="active">释义</button>
-        <button data-tab="etymology">词源</button>
-        <button data-tab="llm">LLM</button>
-        <button data-tab="note">笔记</button>
+      <div id="header">
+        <button id="back-btn" style="display:none">返回</button>
+        <span id="header-title">历史记录</span>
       </div>
       <div id="content"></div>
-      <div id="actions">
-        <button id="save">保存</button>
-        <button id="favorite">收藏</button>
-      </div>
     </div>
     <script type="module" src="./index.ts"></script>
   </body>

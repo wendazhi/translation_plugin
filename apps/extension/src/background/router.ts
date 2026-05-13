@@ -58,6 +58,23 @@ export async function handleUIMessage(msg: UIMessage): Promise<unknown> {
       await setConfig(next);
       return { success: true };
     }
+    case 'TEST_LLM_PROVIDER': {
+      const cfg = await getConfig();
+      const provider = cfg?.llmProviders.find((p) => p.id === msg.providerId);
+      if (!provider) return { success: false, error: 'Provider not found' };
+      try {
+        const { streamLLMTranslation } = await import('@translation-plugin/llm-client');
+        await streamLLMTranslation(
+          'hello',
+          { baseURL: provider.baseURL, apiKey: provider.apiKey, model: provider.model },
+          'Translate {{word}}',
+          () => {}
+        );
+        return { success: true };
+      } catch (err: any) {
+        return { success: false, error: err.message };
+      }
+    }
     default:
       return undefined;
   }

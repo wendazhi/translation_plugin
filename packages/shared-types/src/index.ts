@@ -33,6 +33,32 @@ export interface WordEntry {
     memoryTip?: string;
     rawResponse?: string;
   };
+  llmWordAnalysis?: {
+    word: string;
+    phonetic: string;
+    pronunciation: string;
+    meanings: Array<{
+      partOfSpeech: string;
+      definitions: Array<{
+        definition: string;
+        example: string;
+        exampleTranslation: string;
+      }>;
+    }>;
+    etymology: {
+      root: string;
+      rootMeaning: string;
+      originLanguage: string;
+      cognates: string[];
+    };
+    collocations: string[];
+    memoryTip: string;
+  };
+  sentenceTranslation?: {
+    originalText: string;
+    translatedText: string;
+    difficultWords: Array<{ word: string; phonetic: string; meaning: string }>;
+  };
   userNote?: string;
   tags: string[];
   proficiency: number;
@@ -41,6 +67,7 @@ export interface WordEntry {
   localUpdatedAt: number;
   serverSyncedAt?: number;
   isDeleted: boolean;
+  queryCount?: number;
 }
 
 export interface UserConfig {
@@ -59,13 +86,17 @@ export interface UserConfig {
     isDefault: boolean;
   }>;
   llmPromptTemplate: string;
+  llmWordPromptTemplate: string;
+  llmSentencePromptTemplate: string;
   syncEnabled: boolean;
+  debugMode: boolean;
   authToken?: string;
   lastSyncAt?: number;
 }
 
 export type ContentMessage =
   | { type: 'QUERY_WORD'; word: string; context?: string }
+  | { type: 'TRANSLATE_SENTENCE'; text: string; sourceLang: 'zh' | 'en' }
   | { type: 'OPEN_SIDEPANEL'; wordId: string };
 
 export interface QuickPreview {
@@ -73,10 +104,13 @@ export interface QuickPreview {
   phonetic?: string;
   meanings: string[];
   wordId: string;
+  mode: 'word' | 'sentence';
+  translatedText?: string;
+  difficultWords?: Array<{ word: string; phonetic: string; meaning: string }>;
 }
 
 export type BackgroundMessage =
-  | { type: 'QUICK_RESULT'; wordId: string; preview: QuickPreview }
+  | { type: 'QUICK_RESULT'; wordId: string; preview: QuickPreview; entry: WordEntry }
   | { type: 'SIDE_PANEL_READY'; wordId: string; data: WordEntry };
 
 export type UIMessage =
